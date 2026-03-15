@@ -1,0 +1,46 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="WebLihiProject.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title> </title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+
+           
+
+            
+
+    <%if (Session["admin"].ToString() == "1")
+        { %>
+                 <a href="~/AspPage/UserList.aspx" id="A1" runat="server">  List</a> &nbsp; &nbsp;
+                 <a href="~/AspPage/UpdateUser.aspx" id="upd" runat="server">  Update</a> &nbsp; &nbsp;
+         <a href="~/AspPage/DeleteUser.aspx" id="del" runat="server">  DeleteUser </a>  &nbsp; &nbsp;
+
+            <%} %> 
+
+     <%if (Session ["userName"].ToString() !="visitor")
+     { %>
+      <a href="~/AspPage/Logout.aspx" id="A2" runat="server">  Logout</a> &nbsp; &nbsp;
+    <%}%> 
+
+    <%else {  %>
+          <a href="~/AspPage/LoginPage.aspx" id="log" runat="server">  LoginPage </a>
+ &nbsp; &nbsp;
+         <a href="~/AspPage/RegisterUser.aspx" id="reg" runat="server"> RegisterUser </a>
+&nbsp; &nbsp;
+         
+    <%}%> 
+             <a href="~/AspPage/Singer1.aspx" id="sing" runat="server">  Singer </a>
+&nbsp; &nbsp;
+
+    <h2> welcome <% =Session["userName"] %></h2>
+   
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+      
+</body>
+</html>
